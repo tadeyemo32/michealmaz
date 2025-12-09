@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import CompanyLogos from './CompanyLogos'
+import ScrollReveal from './ScrollReveal'
+import AnimatedBorder from './AnimatedBorder'
 import './Hero.css'
 
 const Hero = () => {
@@ -19,47 +21,94 @@ const Hero = () => {
       { id: 8, name: 'Barclays', logo: 'Barclays', logoSlug: 'barclays', website: 'https://www.barclays.com', active: true },
     ]
   })
+  
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+  const heroRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (heroRef.current) {
+        const rect = heroRef.current.getBoundingClientRect()
+        setMousePosition({
+          x: ((e.clientX - rect.left) / rect.width) * 100,
+          y: ((e.clientY - rect.top) / rect.height) * 100
+        })
+      }
+    }
+
+    window.addEventListener('mousemove', handleMouseMove)
+    return () => window.removeEventListener('mousemove', handleMouseMove)
+  }, [])
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id)
     if (element) {
-      const offsetTop = element.offsetTop - 80
+      const navHeight = 80
+      const elementPosition = element.getBoundingClientRect().top
+      const offsetPosition = elementPosition + window.pageYOffset - navHeight
       window.scrollTo({
-        top: offsetTop,
+        top: offsetPosition,
         behavior: 'smooth'
       })
     }
   }
 
   return (
-    <section id="home" className="hero">
-      <div className="container">
+    <section 
+      id="home" 
+      className="hero"
+      ref={heroRef}
+      style={{
+        '--mouse-x': `${mousePosition.x}%`,
+        '--mouse-y': `${mousePosition.y}%`,
+      } as React.CSSProperties}
+    >
+      <div className="hero-background">
+        <div className="gradient-orb orb-1"></div>
+        <div className="gradient-orb orb-2"></div>
+      </div>
+      
+      <div className="hero-container">
         <div className="hero-content">
-          <h1 className="hero-title">
-            <span className="fade-in">Business Analyst turned</span>
-            <span className="fade-in-delay">Career Coach</span>
-          </h1>
-          <p className="hero-subtitle fade-in-delay-2">
-            Over £2M delivered in cost savings. 1,000+ people helped into new roles. 25K followers. Real results, not theory.
-          </p>
-          <div className="hero-buttons fade-in-delay-3">
-            <a 
-              href="#contact" 
-              className="btn btn-primary"
-              onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}
-            >
-              Book a Consultation
-            </a>
-            <a 
-              href="#services" 
-              className="btn btn-secondary"
-              onClick={(e) => { e.preventDefault(); scrollToSection('services') }}
-            >
-              Learn More
-            </a>
-          </div>
+          <ScrollReveal delay={0} direction="up">
+            <h1 className="hero-title">
+              <span className="title-line-1">Business Analyst</span>
+              <span className="title-line-2">Career Coach</span>
+            </h1>
+          </ScrollReveal>
+          
+          <ScrollReveal delay={200} direction="up">
+            <p className="hero-description">
+              Helping professionals navigate career transitions with proven strategies from 
+              delivering £2M+ in business value. Real experience, real results.
+            </p>
+          </ScrollReveal>
+          
+          <ScrollReveal delay={400} direction="up">
+            <div className="hero-actions">
+              <AnimatedBorder intensity="medium">
+                <a 
+                  href="#contact" 
+                  className="btn-primary"
+                  onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}
+                >
+                  Book a Consultation
+                </a>
+              </AnimatedBorder>
+              <AnimatedBorder intensity="light">
+                <a 
+                  href="#services" 
+                  className="btn-secondary"
+                  onClick={(e) => { e.preventDefault(); scrollToSection('services') }}
+                >
+                  View Services
+                </a>
+              </AnimatedBorder>
+            </div>
+          </ScrollReveal>
         </div>
       </div>
+      
       <div className="hero-logos">
         <CompanyLogos companies={companies} embedded={true} />
       </div>

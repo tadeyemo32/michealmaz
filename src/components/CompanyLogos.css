@@ -1,8 +1,10 @@
 .company-logos-section {
-    background: var(--bg-white);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
     padding: 60px 0;
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
     overflow: hidden;
 }
 
@@ -18,7 +20,7 @@
 
 .logos-subtitle {
     font-size: 0.9375rem;
-    color: var(--text-muted);
+    color: #5f6368;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     font-weight: 500;
@@ -65,11 +67,11 @@
     justify-content: center;
     text-decoration: none;
     color: var(--text-dark);
-    transition: all 0.3s ease;
     padding: 1rem 2rem;
     min-width: 160px;
     height: 60px;
     width: 100%;
+    cursor: default; /* Remove pointer cursor */
 }
 
 .logo-image {
@@ -85,65 +87,58 @@
     margin: 0 auto;
 }
 
-/* Dark background (hero) - invert black logos to white */
-.hero-logos .logo-image {
-    filter: brightness(0) invert(1);
-    opacity: 0.9;
+/* Scale Barclays and Rothschild logos larger */
+.logo-image[src*="barclays"],
+.logo-image[src*="Barclays"] {
+    transform: scale(2.8);
+    transform-origin: center;
 }
 
-/* Special handling for Goldman Sachs with blue background - preserve original colors */
-.hero-logos .logo-image[src*="Goldman_Sachs_logo"],
-.hero-logos .logo-image[src*="goldman-sachs"] {
-    filter: none;
-    opacity: 1;
+.logo-image[src*="Rothschild_logo"],
+.logo-image[src*="rothschild"],
+.logo-image[alt*="Rothschild"] {
+    transform: scale(3.2);
+    transform-origin: center;
 }
 
-.hero-logos .logo-link:hover .logo-image {
-    opacity: 1;
-    filter: brightness(0) invert(1);
-}
-
-.hero-logos .logo-link:hover .logo-image[src*="Goldman_Sachs_logo"],
-.hero-logos .logo-link:hover .logo-image[src*="goldman-sachs"] {
-    filter: none;
-    opacity: 1;
-}
-
-/* Light background - keep logos black */
+/* Light background - keep logos dark/black */
+.hero-logos .logo-image,
 .company-logos-section .logo-image {
-    filter: brightness(0) invert(0); /* Black logos on light background */
-    opacity: 0.8;
-}
-
-/* Special handling for Goldman Sachs with blue background - preserve original colors */
-.company-logos-section .logo-image[src*="Goldman_Sachs_logo"],
-.company-logos-section .logo-image[src*="goldman-sachs"] {
-    filter: none;
-    opacity: 1;
-}
-
-.company-logos-section .logo-link:hover .logo-image {
-    opacity: 1;
     filter: brightness(0) invert(0);
+    opacity: 0.7;
+    transition: opacity 0.3s;
 }
 
-.company-logos-section .logo-link:hover .logo-image[src*="Goldman_Sachs_logo"],
-.company-logos-section .logo-link:hover .logo-image[src*="goldman-sachs"] {
-    filter: none;
+.hero-logos .logo-image:hover,
+.company-logos-section .logo-image:hover {
     opacity: 1;
 }
+
+/* Goldman Sachs logo - ensure it's black */
+.logo-image[src*="Goldman_Sachs_logo"],
+.logo-image[src*="goldman-sachs"],
+.logo-image[alt*="Goldman Sachs"] {
+    filter: brightness(0) invert(0);
+    opacity: 0.7;
+}
+
+.hero-logos .logo-image[src*="Goldman_Sachs_logo"]:hover,
+.company-logos-section .logo-image[src*="Goldman_Sachs_logo"]:hover {
+    opacity: 1;
+}
+
 
 .logo-text {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--primary-blue);
+    color: var(--gs-blue);
     letter-spacing: -0.02em;
 }
 
 .logo-name {
     font-size: 0.75rem;
-    color: var(--text-muted);
+    color: #5f6368;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     font-weight: 500;

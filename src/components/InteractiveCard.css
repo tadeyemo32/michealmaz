@@ -1,0 +1,34 @@
+.interactive-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.interactive-card.hovered {
+    transform: translateY(-4px) !important;
+}
+
+.interactive-card.glow-enabled.hovered {
+    box-shadow: 
+        0 20px 60px rgba(0, 150, 255, 0.3),
+        0 0 40px rgba(255, 0, 150, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.interactive-card.hovered::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 0, 150, 0.2),
+        rgba(0, 150, 255, 0.2),
+        rgba(150, 0, 255, 0.2)
+    );
+    opacity: 0.6;
+    filter: blur(20px);
+    z-index: -1;
+    pointer-events: none;
+}
+

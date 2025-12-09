@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import './SocialMedia.css'
 
 interface TikTokVideo {
@@ -15,13 +15,40 @@ const SocialMedia = () => {
   const [videos, setVideos] = useState<TikTokVideo[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const videoCardsRef = useRef<(HTMLAnchorElement | null)[]>([])
 
   useEffect(() => {
-    // TikTok API integration
-    // Note: TikTok API requires authentication and approval
-    // For now, this is a placeholder structure
     fetchTikTokVideos()
   }, [])
+
+  useEffect(() => {
+    if (loading || error) return
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible')
+        }
+      })
+    }, observerOptions)
+
+    videoCardsRef.current.forEach(card => {
+      if (card) {
+        observer.observe(card)
+      }
+    })
+
+    return () => {
+      videoCardsRef.current.forEach(card => {
+        if (card) observer.unobserve(card)
+      })
+    }
+  }, [loading, error])
 
   const fetchTikTokVideos = async () => {
     try {
@@ -148,13 +175,14 @@ const SocialMedia = () => {
             </div>
 
             <div className="videos-grid">
-              {videos.map((video) => (
+              {videos.map((video, index) => (
                 <a
                   key={video.id}
                   href={video.video_url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="video-card"
+                  ref={(el) => videoCardsRef.current[index] = el}
                 >
                   <div className="video-thumbnail">
                     <img src={video.thumbnail_url} alt={video.title} />

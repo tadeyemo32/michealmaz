@@ -1,4 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import InteractiveCard from './InteractiveCard'
+import ScrollReveal from './ScrollReveal'
 import './Blog.css'
 
 interface BlogPost {
@@ -14,6 +16,36 @@ interface BlogPost {
 
 const Blog = () => {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null)
+  const blogCardsRef = useRef<(HTMLDivElement | null)[]>([])
+
+  useEffect(() => {
+    if (selectedPost) return
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible')
+        }
+      })
+    }, observerOptions)
+
+    blogCardsRef.current.forEach(card => {
+      if (card) {
+        observer.observe(card)
+      }
+    })
+
+    return () => {
+      blogCardsRef.current.forEach(card => {
+        if (card) observer.unobserve(card)
+      })
+    }
+  }, [selectedPost])
 
   const blogPosts: BlogPost[] = [
     {
@@ -184,12 +216,15 @@ const Blog = () => {
 
   if (selectedPost) {
     return (
-      <section id="blog" className="blog blog-post-view">
-        <div className="container">
-          <button className="back-button" onClick={handleBackToList}>
-            ← Back to Blog
+      <div className="blog-post-fullscreen">
+        <div className="blog-post-container">
+          <button className="back-button-fullscreen" onClick={handleBackToList}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span>Back to Blog</span>
           </button>
-          <article className="blog-article">
+          <article className="blog-article-fullscreen">
             <div className="article-header">
               <span className="article-category">{selectedPost.category}</span>
               <h1 className="article-title">{selectedPost.title}</h1>
@@ -263,7 +298,7 @@ const Blog = () => {
             </div>
           </article>
         </div>
-      </section>
+      </div>
     )
   }
 
@@ -275,24 +310,28 @@ const Blog = () => {
           <div className="title-underline"></div>
           <p className="section-subtitle">Practical advice on job searching, salary negotiation, and career growth</p>
         </div>
-        <div className="blog-grid">
-          {blogPosts.map((post) => (
-            <article 
-              key={post.id} 
-              className="blog-card"
-              onClick={() => handlePostClick(post)}
-            >
-              <div className="blog-card-header">
-                <span className="blog-category">{post.category}</span>
-                <span className="blog-read-time">{post.readTime}</span>
-              </div>
-              <h3 className="blog-card-title">{post.title}</h3>
-              <p className="blog-card-excerpt">{post.excerpt}</p>
-              <div className="blog-card-footer">
-                <span className="blog-date">{post.date}</span>
-                <span className="blog-read-more">Read more →</span>
-              </div>
-            </article>
+            <div className="blog-grid">
+              {blogPosts.map((post, index) => (
+                <ScrollReveal key={post.id} delay={index * 100} direction="up">
+                  <InteractiveCard borderIntensity="medium" glowOnHover={true}>
+                    <article 
+                      className="blog-card"
+                      ref={(el) => blogCardsRef.current[index] = el}
+                      onClick={() => handlePostClick(post)}
+                    >
+                      <div className="blog-card-header">
+                        <span className="blog-category">{post.category}</span>
+                        <span className="blog-read-time">{post.readTime}</span>
+                      </div>
+                      <h3 className="blog-card-title">{post.title}</h3>
+                      <p className="blog-card-excerpt">{post.excerpt}</p>
+                      <div className="blog-card-footer">
+                        <span className="blog-date">{post.date}</span>
+                        <span className="blog-read-more">Read more →</span>
+                      </div>
+                    </article>
+                  </InteractiveCard>
+                </ScrollReveal>
           ))}
         </div>
       </div>

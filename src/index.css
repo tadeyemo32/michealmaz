@@ -5,11 +5,16 @@
 }
 
 :root {
-    --primary-blue: #1e3a8a;
-    --secondary-blue: #1e40af;
-    --light-blue: #3b82f6;
-    --dark-blue: #0f172a;
-    --accent-blue: #60a5fa;
+    --primary-blue: #1A4C8B;
+    --secondary-blue: #2E5C9B;
+    --light-blue: #4A7BC8;
+    --dark-blue: #0F2E5C;
+    --accent-blue: #6B9AE8;
+    --professional-blue: #1A4C8B;
+    --light-professional-blue: #E8F0F8;
+    --gs-blue: #1A4C8B;
+    --gs-blue-light: #4A7BC8;
+    --gs-blue-lighter: #E8F0F8;
     --text-dark: #0f172a;
     --text-light: #475569;
     --text-muted: #64748b;
@@ -24,6 +29,71 @@
     --gradient-1: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #2563eb 100%);
     --gradient-2: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
     --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
+    
+    /* Glassmorphism variables - Enhanced professional glass */
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-bg-blue: rgba(255, 255, 255, 0.2);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-border-blue: rgba(255, 255, 255, 0.35);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    --glass-shadow-blue: 0 12px 40px 0 rgba(26, 76, 139, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.15);
+    --glass-blur: blur(50px) saturate(200%);
+    --glass-blur-heavy: blur(60px) saturate(220%);
+    --glass-radius: 24px;
+    --glass-radius-large: 32px;
+    
+    /* Professional blue gradient backgrounds */
+    --bg-primary: linear-gradient(180deg, #E8F0F8 0%, #D4E4F5 50%, #C0D8F2 100%);
+    --bg-secondary: linear-gradient(180deg, #D4E4F5 0%, #C0D8F2 50%, #E8F0F8 100%);
+    --bg-section: linear-gradient(180deg, #C0D8F2 0%, #E8F0F8 50%, #D4E4F5 100%);
+    --bg-dark-gradient: linear-gradient(180deg, #1A4C8B 0%, #2E5C9B 50%, #1A4C8B 100%);
+    --bg-dark-gradient-alt: linear-gradient(180deg, #2E5C9B 0%, #1A4C8B 50%, #2E5C9B 100%);
+    
+    /* Rainbow accents */
+    --rainbow-gradient: linear-gradient(
+        90deg,
+        rgba(255, 0, 150, 0.6),
+        rgba(255, 100, 0, 0.6),
+        rgba(255, 200, 0, 0.6),
+        rgba(0, 255, 150, 0.6),
+        rgba(0, 150, 255, 0.6),
+        rgba(150, 0, 255, 0.6),
+        rgba(255, 0, 150, 0.6)
+    );
+    --rainbow-border: linear-gradient(
+        90deg,
+        rgba(255, 0, 150, 0.5),
+        rgba(0, 150, 255, 0.5),
+        rgba(150, 0, 255, 0.5),
+        rgba(255, 0, 150, 0.5)
+    );
+}
+
+/* Glass utility classes */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: var(--glass-radius);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-card-blue {
+    background: var(--glass-bg-blue);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: var(--glass-radius);
+    border: 1px solid var(--glass-border-blue);
+    box-shadow: var(--glass-shadow-blue), inset 0 1px 0 rgba(59, 130, 246, 0.2);
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: var(--glass-blur-heavy);
+    -webkit-backdrop-filter: var(--glass-blur-heavy);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 body {
@@ -34,6 +104,8 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-weight: 400;
+    background: var(--bg-primary);
+    background-attachment: fixed;
 }
 
 html {
@@ -142,5 +214,36 @@ html {
 
 .animate-pulse {
     animation: pulse 2s ease-in-out infinite;
+}
+
+/* Scroll Reveal Animations */
+.scroll-reveal {
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-reveal.reveal-up {
+    transform: translateY(40px);
+}
+
+.scroll-reveal.reveal-down {
+    transform: translateY(-40px);
+}
+
+.scroll-reveal.reveal-left {
+    transform: translateX(-40px);
+}
+
+.scroll-reveal.reveal-right {
+    transform: translateX(40px);
+}
+
+.scroll-reveal.reveal-scale {
+    transform: scale(0.9);
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
 }
 
