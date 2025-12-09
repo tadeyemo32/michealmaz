@@ -1,0 +1,229 @@
+.company-logos-section {
+    background: var(--bg-white);
+    padding: 60px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.company-logos-embedded {
+    width: 100%;
+    overflow: hidden;
+}
+
+.logos-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.logos-subtitle {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+}
+
+.logos-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 10%,
+        black 90%,
+        transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 10%,
+        black 90%,
+        transparent 100%
+    );
+}
+
+.logos-scroll {
+    display: flex;
+    gap: 4rem;
+    animation: scroll-logos 30s linear infinite;
+    will-change: transform;
+}
+
+.logo-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    padding: 1rem 2rem;
+    min-width: 160px;
+    height: 60px;
+    width: 100%;
+}
+
+.logo-image {
+    height: 40px;
+    width: auto;
+    max-width: 160px;
+    min-width: 120px;
+    max-height: 40px;
+    object-fit: contain;
+    display: block;
+    transition: all 0.3s ease;
+    vertical-align: middle;
+    margin: 0 auto;
+}
+
+/* Dark background (hero) - invert black logos to white */
+.hero-logos .logo-image {
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+}
+
+/* Special handling for Goldman Sachs with blue background - preserve original colors */
+.hero-logos .logo-image[src*="Goldman_Sachs_logo"],
+.hero-logos .logo-image[src*="goldman-sachs"] {
+    filter: none;
+    opacity: 1;
+}
+
+.hero-logos .logo-link:hover .logo-image {
+    opacity: 1;
+    filter: brightness(0) invert(1);
+}
+
+.hero-logos .logo-link:hover .logo-image[src*="Goldman_Sachs_logo"],
+.hero-logos .logo-link:hover .logo-image[src*="goldman-sachs"] {
+    filter: none;
+    opacity: 1;
+}
+
+/* Light background - keep logos black */
+.company-logos-section .logo-image {
+    filter: brightness(0) invert(0); /* Black logos on light background */
+    opacity: 0.8;
+}
+
+/* Special handling for Goldman Sachs with blue background - preserve original colors */
+.company-logos-section .logo-image[src*="Goldman_Sachs_logo"],
+.company-logos-section .logo-image[src*="goldman-sachs"] {
+    filter: none;
+    opacity: 1;
+}
+
+.company-logos-section .logo-link:hover .logo-image {
+    opacity: 1;
+    filter: brightness(0) invert(0);
+}
+
+.company-logos-section .logo-link:hover .logo-image[src*="Goldman_Sachs_logo"],
+.company-logos-section .logo-link:hover .logo-image[src*="goldman-sachs"] {
+    filter: none;
+    opacity: 1;
+}
+
+.logo-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    letter-spacing: -0.02em;
+}
+
+.logo-name {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    margin-top: 0.5rem;
+}
+
+@keyframes scroll-logos {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 768px) {
+    .company-logos-section {
+        padding: 40px 0;
+    }
+
+    .logos-subtitle {
+        font-size: 0.8125rem;
+    }
+
+    .logos-scroll {
+        gap: 3rem;
+        animation-duration: 25s;
+    }
+
+    .logo-item {
+        height: 50px;
+    }
+
+    .logo-link {
+        padding: 0.75rem 1.5rem;
+        min-width: 120px;
+        height: 50px;
+    }
+
+    .logo-image {
+        height: 35px;
+        max-width: 120px;
+        min-width: 100px;
+    }
+
+    .logo-text {
+        font-size: 1.25rem;
+    }
+
+    .logo-name {
+        font-size: 0.6875rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logos-scroll {
+        gap: 2rem;
+        animation-duration: 20s;
+    }
+
+    .logo-item {
+        height: 45px;
+    }
+
+    .logo-link {
+        padding: 0.5rem 1rem;
+        min-width: 100px;
+        height: 45px;
+    }
+
+    .logo-image {
+        height: 30px;
+        max-width: 100px;
+        min-width: 80px;
+    }
+
+    .logo-text {
+        font-size: 1.125rem;
+    }
+}
+
