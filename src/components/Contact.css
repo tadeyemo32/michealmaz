@@ -34,6 +34,7 @@
     display: flex;
     align-items: flex-start;
 <<<<<<< HEAD
+<<<<<<< HEAD
     gap: 1.25rem;
     padding: 1.5rem;
     background: rgba(255, 255, 255, 0.3);
@@ -47,6 +48,10 @@
         0 0 0 1px rgba(255, 255, 255, 0.1);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     animation: slideInLeft 0.6s ease-out both;
+=======
+    gap: 1.5rem;
+    animation: slideInLeft 0.5s ease-out both;
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 =======
     gap: 1.5rem;
     animation: slideInLeft 0.5s ease-out both;
@@ -116,10 +121,16 @@
 
 .contact-form {
 <<<<<<< HEAD
+<<<<<<< HEAD
     background: rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(20px) saturate(150%);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
     padding: 2rem;
+=======
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 =======
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);

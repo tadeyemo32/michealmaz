@@ -5,6 +5,7 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 <<<<<<< HEAD
+<<<<<<< HEAD
   const [activeSection, setActiveSection] = useState('home')
   const navRef = useRef<HTMLElement>(null)
 =======
@@ -52,6 +53,14 @@ const Navbar = () => {
     }
     window.addEventListener('scroll', handleScroll)
 >>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
+=======
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50)
+    }
+    window.addEventListener('scroll', handleScroll)
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
@@ -70,9 +79,12 @@ const Navbar = () => {
 
   return (
 <<<<<<< HEAD
+<<<<<<< HEAD
     <nav ref={navRef} className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-container">
 =======
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container">
 >>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
@@ -111,8 +123,11 @@ const Navbar = () => {
           className={`hamburger ${isMenuOpen ? 'active' : ''}`}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
 <<<<<<< HEAD
+<<<<<<< HEAD
           aria-label="Toggle menu"
           aria-expanded={isMenuOpen}
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 =======
 >>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
         >

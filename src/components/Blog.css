@@ -8,6 +8,7 @@
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 @keyframes gradientShift {
     0%, 100% {
         background-position: 0% 0%;
@@ -96,6 +97,10 @@
 .blog-post-view {
     padding: 120px 0 100px;
 >>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
+=======
+.blog-post-view {
+    padding: 120px 0 100px;
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 }
 
 .back-button {
@@ -127,6 +132,7 @@
 
 .blog-card {
 <<<<<<< HEAD
+<<<<<<< HEAD
     background: rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(20px) saturate(150%);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -138,10 +144,15 @@
         0 0 0 1px rgba(255, 255, 255, 0.1);
     padding: 1.75rem;
 =======
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
     background: var(--bg-white);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 2.5rem;
+<<<<<<< HEAD
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
+=======
 >>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -245,6 +256,7 @@
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 .blog-article-fullscreen {
     width: 100%;
     background: rgba(255, 255, 255, 0.3);
@@ -274,6 +286,12 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.5),
         0 0 0 1px rgba(255, 255, 255, 0.1);
     padding: 4rem;
+=======
+/* Blog Article View */
+.blog-article {
+    max-width: 800px;
+    margin: 0 auto;
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 =======
 /* Blog Article View */
 .blog-article {

@@ -1,8 +1,11 @@
 import { useEffect, useRef } from 'react'
 <<<<<<< HEAD
+<<<<<<< HEAD
 import InteractiveCard from './InteractiveCard'
 import ScrollReveal from './ScrollReveal'
 import { useParallax } from '../hooks/useParallax'
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 =======
 >>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 import './Services.css'

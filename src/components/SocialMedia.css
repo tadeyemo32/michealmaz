@@ -50,10 +50,15 @@
 
 .video-card {
 <<<<<<< HEAD
+<<<<<<< HEAD
     background: rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(20px) saturate(150%);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
     border-radius: 20px;
+=======
+    background: var(--bg-white);
+    border-radius: 12px;
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 =======
     background: var(--bg-white);
     border-radius: 12px;

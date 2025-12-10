@@ -25,6 +25,7 @@
     --gradient-2: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
     --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
 <<<<<<< HEAD
+<<<<<<< HEAD
     
     /* Glassmorphism variables - Enhanced professional glass */
     --glass-bg: rgba(255, 255, 255, 0.25);
@@ -90,6 +91,8 @@
     -webkit-backdrop-filter: var(--glass-blur-heavy);
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 =======
 >>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 }

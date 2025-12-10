@@ -1,8 +1,11 @@
 import { useEffect, useRef } from 'react'
 <<<<<<< HEAD
+<<<<<<< HEAD
 import InteractiveCard from './InteractiveCard'
 import ScrollReveal from './ScrollReveal'
 import { useParallax } from '../hooks/useParallax'
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 =======
 >>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 import './About.css'
@@ -75,6 +78,7 @@ const About = () => {
         </div>
         <div className="about-content">
 <<<<<<< HEAD
+<<<<<<< HEAD
           <ScrollReveal delay={0} direction="left">
             <div 
               className="about-image-wrapper animate-scale"
@@ -113,6 +117,8 @@ const About = () => {
                 Based in Nottingham, UK. Master's in Mechanical Engineering, Six Sigma Black Belt. Founder of michaelmaz.co.uk since 2022.
               </p>
 =======
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
           <div className="about-image-wrapper animate-scale">
             <div className="profile-picture animate-rotate">
               <img 
@@ -125,6 +131,9 @@ const About = () => {
                   target.style.display = 'none'
                 }}
               />
+<<<<<<< HEAD
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
+=======
 >>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
             </div>
           </div>

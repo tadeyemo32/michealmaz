@@ -96,6 +96,7 @@
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 .glass-card {
     background: rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(20px) saturate(150%);
@@ -116,6 +117,8 @@
     z-index: 1;
 }
 
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 =======
 >>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 .about-text .lead {
@@ -142,6 +145,7 @@
 .stat-card {
     text-align: center;
 <<<<<<< HEAD
+<<<<<<< HEAD
     padding: 1.75rem 1.5rem;
     background: rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(20px) saturate(150%);
@@ -153,11 +157,16 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.5),
         0 0 0 1px rgba(255, 255, 255, 0.1);
 =======
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
     padding: 2.5rem 2rem;
     background: var(--bg-white);
     border-radius: 12px;
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-sm);
+<<<<<<< HEAD
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
+=======
 >>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
