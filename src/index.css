@@ -42,10 +42,10 @@
     --glass-radius: 24px;
     --glass-radius-large: 32px;
     
-    /* Professional blue gradient backgrounds */
-    --bg-primary: linear-gradient(180deg, #E8F0F8 0%, #D4E4F5 50%, #C0D8F2 100%);
-    --bg-secondary: linear-gradient(180deg, #D4E4F5 0%, #C0D8F2 50%, #E8F0F8 100%);
-    --bg-section: linear-gradient(180deg, #C0D8F2 0%, #E8F0F8 50%, #D4E4F5 100%);
+    /* Dark Blue gradient backgrounds */
+    --bg-primary: linear-gradient(180deg, #0F1B2E 0%, #1A2B4A 50%, #0F1B2E 100%);
+    --bg-secondary: linear-gradient(180deg, #1A2B4A 0%, #0F1B2E 50%, #1A2B4A 100%);
+    --bg-section: linear-gradient(180deg, #0F1B2E 0%, #1A2B4A 50%, #0F1B2E 100%);
     --bg-dark-gradient: linear-gradient(180deg, #1A4C8B 0%, #2E5C9B 50%, #1A4C8B 100%);
     --bg-dark-gradient-alt: linear-gradient(180deg, #2E5C9B 0%, #1A4C8B 50%, #2E5C9B 100%);
     

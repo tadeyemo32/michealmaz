@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react'
 import InteractiveCard from './InteractiveCard'
 import ScrollReveal from './ScrollReveal'
+import { useParallax } from '../hooks/useParallax'
 import './About.css'
 
 const About = () => {
   const statRefs = useRef<(HTMLDivElement | null)[]>([])
+  const imageRef = useRef<HTMLDivElement>(null)
+  const parallaxOffset = useParallax(0.2)
 
   useEffect(() => {
     const observerOptions = {
@@ -69,7 +72,13 @@ const About = () => {
         </div>
         <div className="about-content">
           <ScrollReveal delay={0} direction="left">
-            <div className="about-image-wrapper animate-scale">
+            <div 
+              className="about-image-wrapper animate-scale"
+              ref={imageRef}
+              style={{
+                transform: `translateY(${parallaxOffset * 0.3}px)`,
+              }}
+            >
               <div className="profile-picture animate-rotate">
                 <img 
                   src="/1582277548837.jpeg" 

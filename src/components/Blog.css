@@ -53,8 +53,8 @@
     gap: 0.75rem;
     padding: 1rem 1.5rem;
     background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(40px) saturate(200%);
-    -webkit-backdrop-filter: blur(40px) saturate(200%);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
     border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 50px;
     color: var(--gs-blue);
@@ -161,8 +161,8 @@
 
 .blog-card {
     background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(40px) saturate(200%);
-    -webkit-backdrop-filter: blur(40px) saturate(200%);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.4);
     box-shadow: 
@@ -277,8 +277,8 @@
 .blog-article-fullscreen {
     width: 100%;
     background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(40px) saturate(200%);
-    -webkit-backdrop-filter: blur(40px) saturate(200%);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
     border-radius: 24px;
     border: 1px solid rgba(255, 255, 255, 0.4);
     box-shadow: 
@@ -294,8 +294,8 @@
     max-width: 800px;
     margin: 0 auto;
     background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(40px) saturate(200%);
-    -webkit-backdrop-filter: blur(40px) saturate(200%);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
     border-radius: 24px;
     border: 1px solid rgba(255, 255, 255, 0.4);
     box-shadow: 

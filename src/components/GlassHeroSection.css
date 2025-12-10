@@ -1,0 +1,570 @@
+/* Apple VisionOS Glass Panel System */
+
+/* 1. Foundational Design - Deep Velvet Black Gradient */
+.glass-hero {
+    min-height: 100vh;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    padding-top: 100px;
+    padding-bottom: 0;
+}
+
+/* Dark Blue Gradient Background */
+.glass-hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #0F1B2E 0%, #1A2B4A 50%, #0F1B2E 100%);
+    background-size: 100% 200%;
+    animation: gradientShift 20s ease infinite;
+    z-index: 0;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 0% 100%;
+    }
+}
+
+/* 2. Color & Lighting - Ambient Light Glow Sources */
+.ambient-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.circle-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+.glow-purple-blue {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(26, 76, 139, 0.4), transparent 70%);
+    top: 15%;
+    right: 20%;
+    animation: ambientFloat 25s ease-in-out infinite;
+}
+
+.glow-rose-gold {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(74, 123, 200, 0.35), transparent 70%);
+    bottom: 25%;
+    left: 15%;
+    animation: ambientFloat 30s ease-in-out infinite reverse;
+}
+
+.glow-cyan {
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(26, 76, 139, 0.3), transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: ambientFloat 35s ease-in-out infinite;
+}
+
+@keyframes ambientFloat {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.55;
+    }
+    50% {
+        transform: translate(40px, -50px) scale(1.1);
+        opacity: 0.4;
+    }
+}
+
+/* 5. 3D Orb + Halo Elements */
+.orb-halos {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.orb-halo {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.55;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+.orb-1 {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(26, 76, 139, 0.5), transparent 70%);
+    top: 10%;
+    right: 15%;
+    animation: spin 28s linear infinite;
+}
+
+.orb-2 {
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(74, 123, 200, 0.45), transparent 70%);
+    bottom: 20%;
+    left: 10%;
+    animation: spin 35s linear infinite reverse;
+}
+
+.orb-3 {
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, rgba(26, 76, 139, 0.4), transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin 42s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.orb-2 {
+    animation-name: spinReverse;
+}
+
+@keyframes spinReverse {
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+/* Main Container */
+.glass-hero-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 3. Glass Morphism Panel Specification - Apple VisionOS Glass Card */
+.glass-hero-card {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border-radius: 28px;
+    border: 1.2px solid rgba(255, 255, 255, 0.32);
+    box-shadow: 
+        0 0 1.4px rgba(255, 255, 255, 0.8),
+        0 20px 60px rgba(0, 0, 0, 0.65),
+        inset 0 0 30px rgba(255, 255, 255, 0.03);
+    padding: 4rem 3rem;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    /* 4. Floating & Depth */
+    animation: float 6s ease-in-out infinite;
+    transition: transform 0.15s ease-out;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Glass Enhancement Layers */
+.glass-reflection {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom right,
+        rgba(255, 255, 255, 0.65),
+        rgba(255, 255, 255, 0.0) 40%
+    );
+    opacity: 0.30;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: inherit;
+}
+
+.glass-refraction {
+    content: "";
+    position: absolute;
+    inset: -20% -20%;
+    background: radial-gradient(circle at top, rgba(255, 255, 255, 0.55), transparent 60%);
+    opacity: 0.25;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* 7. Gloss Sweep - Micro Interaction */
+.gloss {
+    position: absolute;
+    top: 0;
+    left: -200%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+        115deg,
+        transparent 45%,
+        rgba(255, 255, 255, 0.25) 50%,
+        transparent 55%
+    );
+    animation: gloss 14s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 3;
+}
+
+@keyframes gloss {
+    0% {
+        transform: translateX(-100%);
+    }
+    60% {
+        transform: translateX(200%);
+    }
+    100% {
+        transform: translateX(200%);
+    }
+}
+
+/* 4. Base Float Animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-14px);
+    }
+}
+
+/* Navigation - Light, Elegant, Airy */
+.glass-hero-nav {
+    position: absolute;
+    top: 2rem;
+    right: 2.5rem;
+    z-index: 15;
+}
+
+.glass-hero-nav-list {
+    display: flex;
+    list-style: none;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.glass-hero-nav-link {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    font-family: 'DM Sans', sans-serif;
+    padding: 0.625rem 1.25rem;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-hero-nav-link:hover {
+    color: rgba(255, 255, 255, 0.94);
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Content */
+.glass-hero-content {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.94);
+    position: relative;
+    z-index: 10;
+    padding-top: 1rem;
+}
+
+/* 6. Typography - Apple UI = Type is the UI */
+.glass-hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5.3rem);
+    font-weight: 600;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    animation: titleFadeIn 0.8s ease-out 0.2s both;
+}
+
+.glass-hero-title-line-1,
+.glass-hero-title-line-2 {
+    display: block;
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.glass-hero-title-line-2 {
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.glass-hero-subtext {
+    font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 3rem;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 400;
+    animation: titleFadeIn 0.8s ease-out 0.4s both;
+}
+
+.glass-hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: titleFadeIn 0.8s ease-out 0.6s both;
+}
+
+.glass-hero-btn {
+    padding: 1.125rem 2.5rem;
+    border-radius: 16px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 7. Micro Interactions - Buttons Rise with Shadow Bloom */
+.glass-hero-btn-primary {
+    background: var(--gs-blue);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(26, 76, 139, 0.3);
+    border: none;
+}
+
+.glass-hero-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(26, 76, 139, 0.4);
+    background: #154080;
+}
+
+.glass-hero-btn-secondary {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--gs-blue);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.glass-hero-btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+@keyframes titleFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Company Logos Section */
+.glass-hero-logos {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(25px) saturate(150%);
+    -webkit-backdrop-filter: blur(25px) saturate(150%);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.glass-hero-logos .company-logos-embedded {
+    width: 100%;
+}
+
+.glass-hero-logos .logos-container {
+    padding: 0 2rem;
+}
+
+/* 8. Responsive Design - Mobile */
+@media (max-width: 968px) {
+    .glass-hero-container {
+        padding: 0 1.5rem;
+    }
+
+    .glass-hero-card {
+        padding: 3rem 2rem;
+        max-width: 100%;
+    }
+
+    .glass-hero-nav {
+        position: static;
+        margin-bottom: 2rem;
+    }
+
+    .glass-hero-nav-list {
+        justify-content: center;
+        gap: 0.75rem;
+    }
+
+    .glass-hero-nav-link {
+        font-size: clamp(0.8125rem, 2vw, 0.9375rem);
+        padding: 0.5rem 1rem;
+    }
+
+    .glass-hero-title {
+        font-size: clamp(2rem, 7vw, 4rem);
+    }
+
+    .glass-hero-subtext {
+        font-size: clamp(1rem, 2.5vw, 1.4rem);
+    }
+
+    .circle-glow,
+    .orb-halo {
+        filter: blur(80px);
+        opacity: 0.4;
+    }
+}
+
+@media (max-width: 768px) {
+    .glass-hero {
+        padding-top: 100px;
+        min-height: 100vh;
+        max-height: 100vh;
+    }
+
+    .glass-hero-card {
+        padding: 2.5rem 1.5rem;
+        border-radius: 24px;
+    }
+
+    .glass-hero-nav-list {
+        gap: 0.5rem;
+    }
+
+    .glass-hero-nav-link {
+        font-size: clamp(0.75rem, 2vw, 0.875rem);
+        padding: 0.5rem 0.875rem;
+    }
+
+    .glass-hero-title {
+        margin-bottom: 1.5rem;
+    }
+
+    .glass-hero-subtext {
+        margin-bottom: 2.5rem;
+        font-size: clamp(0.9375rem, 2.5vw, 1.25rem);
+    }
+
+    .glass-hero-actions {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .glass-hero-btn {
+        width: 100%;
+        padding: 1rem 2rem;
+    }
+
+    .circle-glow,
+    .orb-halo {
+        filter: blur(60px);
+        opacity: 0.3;
+    }
+}
+
+@media (max-width: 480px) {
+    .glass-hero {
+        min-height: 100vh;
+        max-height: 100vh;
+    }
+
+    .glass-hero-card {
+        padding: 2rem 1.25rem;
+        border-radius: 20px;
+    }
+
+    .glass-hero-title {
+        font-size: clamp(1.75rem, 8vw, 2.5rem);
+    }
+
+    .glass-hero-subtext {
+        font-size: clamp(0.875rem, 3vw, 1rem);
+    }
+
+    .glass-hero-nav-list {
+        flex-wrap: wrap;
+        gap: 0.375rem;
+    }
+
+    .glass-hero-nav-link {
+        font-size: clamp(0.6875rem, 2.5vw, 0.75rem);
+        padding: 0.4rem 0.75rem;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .glass-hero-card,
+    .orb-halo,
+    .circle-glow,
+    .gloss {
+        animation: none;
+    }
+}

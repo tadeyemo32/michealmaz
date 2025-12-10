@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import InteractiveCard from './InteractiveCard'
 import ScrollReveal from './ScrollReveal'
+import { useParallax } from '../hooks/useParallax'
 import './Services.css'
 
 interface Service {
@@ -12,6 +13,7 @@ interface Service {
 
 const Services = () => {
   const serviceCardsRef = useRef<(HTMLDivElement | null)[]>([])
+  const parallaxOffset = useParallax(0.15)
 
   const services: Service[] = [
     {

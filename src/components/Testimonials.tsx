@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import InteractiveCard from './InteractiveCard'
+import ScrollReveal from './ScrollReveal'
 import './Testimonials.css'
 
 interface Testimonial {
@@ -13,7 +15,6 @@ interface Testimonial {
 
 const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0)
-  const testimonialCardsRef = useRef<(HTMLDivElement | null)[]>([])
 
   const testimonials: Testimonial[] = [
     {
@@ -58,32 +59,7 @@ const Testimonials = () => {
     },
   ]
 
-  useEffect(() => {
-    const observerOptions = {
-      threshold: 0.2,
-      rootMargin: '0px 0px -50px 0px'
-    }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible')
-        }
-      })
-    }, observerOptions)
-
-    testimonialCardsRef.current.forEach(card => {
-      if (card) {
-        observer.observe(card)
-      }
-    })
-
-    return () => {
-      testimonialCardsRef.current.forEach(card => {
-        if (card) observer.unobserve(card)
-      })
-    }
-  }, [])
 
   const nextTestimonial = () => {
     setCurrentIndex((prev) => (prev + 1) % testimonials.length)
@@ -104,11 +80,9 @@ const Testimonials = () => {
 
         <div className="testimonials-grid">
           {testimonials.map((testimonial, index) => (
-            <div
-              key={testimonial.id}
-              className={`testimonial-card ${index === currentIndex ? 'active' : ''}`}
-              ref={(el) => testimonialCardsRef.current[index] = el}
-            >
+            <ScrollReveal key={testimonial.id} delay={index * 100} direction="up">
+              <InteractiveCard borderIntensity="medium" glowOnHover={true} maxTilt={5}>
+                <div className="testimonial-card">
               <div className="testimonial-header">
                 <div className="testimonial-avatar">
                   <div className="avatar-initials">
@@ -131,7 +105,9 @@ const Testimonials = () => {
               </div>
 
               <p className="testimonial-content">"{testimonial.content}"</p>
-            </div>
+                </div>
+              </InteractiveCard>
+            </ScrollReveal>
           ))}
         </div>
 
