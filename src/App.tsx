@@ -6,7 +6,6 @@ import Services from './components/Services'
 import CompanyLogos from './components/CompanyLogos'
 import Blog from './components/Blog'
 import SocialMedia from './components/SocialMedia'
-import Testimonials from './components/Testimonials'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import AdminPanel from './components/AdminPanel'
@@ -59,7 +58,6 @@ function App() {
       <Services />
       <Blog />
       <SocialMedia />
-      <Testimonials />
       <Contact />
       <Footer />
     </div>

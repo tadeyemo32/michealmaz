@@ -1,66 +1,20 @@
 .services {
-    background: var(--bg-section);
-    background-size: 100% 200%;
-    animation: gradientShift 20s ease infinite;
+    background: var(--bg-light);
     min-height: 100vh;
-    max-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 80px 0;
-    position: relative;
-    overflow: hidden;
-}
-
-@keyframes gradientShift {
-    0%, 100% {
-        background-position: 0% 0%;
-    }
-    50% {
-        background-position: 0% 100%;
-    }
-}
-
-.section-header {
-    text-align: center;
-    margin-bottom: 2rem;
-    animation: fadeInUp 0.6s ease-out;
-}
-
-.section-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2.25rem, 4.5vw, 3.25rem);
-    font-weight: 700;
-    color: #202124;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.03em;
-}
-
-.title-underline {
-    width: 80px;
-    height: 3px;
-    background: var(--gs-blue);
-    margin: 0 auto;
-    border-radius: 2px;
-    animation: expandWidth 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@keyframes expandWidth {
-    from {
-        width: 0;
-    }
-    to {
-        width: 80px;
-    }
+    padding: 100px 0;
 }
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
 }
 
 .service-card {
+<<<<<<< HEAD
     background: rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(20px) saturate(150%);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -71,84 +25,74 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.5),
         0 0 0 1px rgba(255, 255, 255, 0.1);
     padding: 2rem 1.75rem;
+=======
+    background: var(--bg-white);
+    padding: 3rem 2.5rem;
+    border-radius: 12px;
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
     cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    opacity: 0;
-    transform: translateY(20px);
+    animation: scaleIn 0.4s ease-out both;
 }
 
-.service-card.visible {
-    opacity: 1;
-    transform: translateY(0);
-    animation: cardSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+.service-card:nth-child(1) {
+    animation-delay: 0.1s;
 }
 
-@keyframes cardSlideIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.service-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.service-card:nth-child(3) {
+    animation-delay: 0.3s;
 }
 
 .service-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 
-        0 12px 40px 0 rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.6),
-        0 0 0 1px rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.5);
-    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-blue);
+}
+
+.service-icon {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1) rotate(5deg);
 }
 
 .service-icon {
     width: 56px;
     height: 56px;
-    background: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: var(--gradient-2);
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 1.25rem;
-    color: var(--gs-blue);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.1);
-}
-
-.service-card:hover .service-icon {
-    transform: scale(1.1);
-    background: rgba(255, 255, 255, 0.5);
-    box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.15);
+    margin-bottom: 2rem;
+    color: var(--white);
+    box-shadow: var(--shadow-md);
 }
 
 .service-icon svg {
-    width: 32px;
-    height: 32px;
-    stroke-width: 2;
+    width: 30px;
+    height: 30px;
 }
 
 .service-card h3 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     font-weight: 700;
-    color: #202124;
-    margin-bottom: 0.875rem;
+    color: var(--text-dark);
+    margin-bottom: 1.25rem;
     letter-spacing: -0.02em;
 }
 
 .service-card p {
-    color: #5f6368;
-    margin-bottom: 1.25rem;
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
     line-height: 1.7;
     font-size: 1.0625rem;
 }
@@ -156,44 +100,17 @@
 .service-features {
     list-style: none;
     padding-top: 1.5rem;
-    border-top: 1px solid rgba(26, 76, 139, 0.1);
+    border-top: 1px solid var(--border-color);
 }
 
 .service-features li {
-    padding: 0.75rem 0;
-    color: #202124;
+    padding: 0.625rem 0;
+    color: var(--text-dark);
     font-weight: 500;
     font-size: 0.9375rem;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    transition: all 0.2s;
-    position: relative;
-    padding-left: 1.5rem;
-}
-
-.service-features li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: var(--gs-blue);
-    font-weight: 700;
-    font-size: 1.1rem;
-}
-
-.service-card:hover .service-features li {
-    transform: translateX(2px);
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    gap: 0.5rem;
 }
 
 @media (max-width: 968px) {
@@ -209,7 +126,7 @@
 
 @media (max-width: 768px) {
     .services {
-        min-height: auto;
+        min-height: 100vh;
         padding: 80px 0;
     }
 
@@ -219,18 +136,13 @@
     }
 
     .service-card {
-        padding: 2.5rem 2rem;
+        padding: 2rem 1.5rem;
     }
 
     .service-icon {
-        width: 56px;
-        height: 56px;
+        width: 48px;
+        height: 48px;
         margin-bottom: 1.5rem;
-    }
-
-    .service-icon svg {
-        width: 28px;
-        height: 28px;
     }
 
     .service-card h3 {
@@ -244,14 +156,15 @@
 
 @media (max-width: 480px) {
     .services {
-        padding: 60px 0;
+        padding: 50px 0;
     }
 
     .service-card {
-        padding: 2rem 1.5rem;
+        padding: 1.5rem 1.25rem;
     }
 
     .service-features li {
         font-size: 0.875rem;
     }
 }
+

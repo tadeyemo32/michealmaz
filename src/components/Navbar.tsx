@@ -1,11 +1,14 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import './Navbar.css'
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+<<<<<<< HEAD
   const [activeSection, setActiveSection] = useState('home')
   const navRef = useRef<HTMLElement>(null)
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 
   const navItems = [
     { id: 'about', label: 'About' },
@@ -14,10 +17,8 @@ const Navbar = () => {
   ]
 
   useEffect(() => {
-    let lastScrollY = window.scrollY
-    let ticking = false
-
     const handleScroll = () => {
+<<<<<<< HEAD
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const currentScrollY = window.scrollY
@@ -46,18 +47,20 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll, { passive: true })
     handleScroll() // Check on mount
     
+=======
+      setScrolled(window.scrollY > 50)
+    }
+    window.addEventListener('scroll', handleScroll)
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id)
     if (element) {
-      const navHeight = navRef.current?.offsetHeight || 80
-      const elementPosition = element.getBoundingClientRect().top
-      const offsetPosition = elementPosition + window.pageYOffset - navHeight
-
+      const offsetTop = element.offsetTop - 80
       window.scrollTo({
-        top: offsetPosition,
+        top: offsetTop,
         behavior: 'smooth'
       })
       setIsMenuOpen(false)
@@ -66,8 +69,13 @@ const Navbar = () => {
   }
 
   return (
+<<<<<<< HEAD
     <nav ref={navRef} className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-container">
+=======
+    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      <div className="container">
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
         <div className="nav-brand">
           <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home') }}>
             <span className="brand-name">Michael Maz</span>
@@ -76,6 +84,7 @@ const Navbar = () => {
         </div>
         
         <ul className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
+<<<<<<< HEAD
           {navItems.map((item) => (
             <li key={item.id}>
               <a 
@@ -88,13 +97,24 @@ const Navbar = () => {
               </a>
             </li>
           ))}
+=======
+          <li><a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home') }}>Home</a></li>
+          <li><a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about') }}>About</a></li>
+          <li><a href="#services" onClick={(e) => { e.preventDefault(); scrollToSection('services') }}>Services</a></li>
+          <li><a href="#blog" onClick={(e) => { e.preventDefault(); scrollToSection('blog') }}>Blog</a></li>
+          <li><a href="#social" onClick={(e) => { e.preventDefault(); scrollToSection('social') }}>TikTok</a></li>
+          <li><a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}>Contact</a></li>
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
         </ul>
         
         <button 
           className={`hamburger ${isMenuOpen ? 'active' : ''}`}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
+<<<<<<< HEAD
           aria-label="Toggle menu"
           aria-expanded={isMenuOpen}
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
         >
           <span></span>
           <span></span>

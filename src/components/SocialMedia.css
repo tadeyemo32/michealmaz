@@ -1,69 +1,16 @@
 .social-media {
-    background: var(--bg-secondary);
-    background-size: 100% 200%;
-    animation: gradientShift 20s ease infinite;
+    background: var(--bg-light);
     min-height: 100vh;
-    max-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 80px 0;
-    position: relative;
-    overflow: hidden;
-}
-
-@keyframes gradientShift {
-    0%, 100% {
-        background-position: 0% 0%;
-    }
-    50% {
-        background-position: 0% 100%;
-    }
-}
-
-.section-header {
-    text-align: center;
-    margin-bottom: 4rem;
-    animation: fadeInUp 0.6s ease-out;
-}
-
-.section-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2.25rem, 4.5vw, 3.25rem);
-    font-weight: 700;
-    color: #202124;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.03em;
-}
-
-.section-subtitle {
-    color: #5f6368;
-    font-size: 1.1rem;
-    margin-top: 1rem;
-}
-
-.title-underline {
-    width: 80px;
-    height: 3px;
-    background: var(--gs-blue);
-    margin: 0 auto;
-    border-radius: 2px;
-    animation: expandWidth 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@keyframes expandWidth {
-    from {
-        width: 0;
-    }
-    to {
-        width: 80px;
-    }
+    padding: 100px 0;
 }
 
 .social-header {
     display: flex;
     justify-content: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: 3rem;
 }
 
 .tiktok-link {
@@ -71,22 +18,22 @@
     align-items: center;
     gap: 0.75rem;
     padding: 1rem 2rem;
-    background: #ffffff;
-    border: 1px solid rgba(26, 76, 139, 0.2);
+    background: var(--bg-white);
+    border: 2px solid var(--primary-blue);
     border-radius: 8px;
-    color: #202124;
-    font-weight: 500;
+    color: var(--primary-blue);
+    font-weight: 600;
     font-family: 'DM Sans', sans-serif;
     text-decoration: none;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow-sm);
 }
 
 .tiktok-link:hover {
-    background: #f8f9fa;
-    border-color: rgba(26, 76, 139, 0.3);
+    background: var(--primary-blue);
+    color: var(--white);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-md);
 }
 
 .tiktok-icon {
@@ -96,65 +43,60 @@
 
 .videos-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
 }
 
 .video-card {
+<<<<<<< HEAD
     background: rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(20px) saturate(150%);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
     border-radius: 20px;
+=======
+    background: var(--bg-white);
+    border-radius: 12px;
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    box-shadow: 
-        0 8px 32px 0 rgba(0, 0, 0, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5),
-        0 0 0 1px rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-decoration: none;
     color: inherit;
     display: flex;
     flex-direction: column;
     cursor: pointer;
-    position: relative;
-    opacity: 0;
-    transform: translateY(20px);
+    animation: scaleIn 0.4s ease-out both;
 }
 
-.video-card.visible {
-    opacity: 1;
-    transform: translateY(0);
-    animation: cardSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+.video-card:nth-child(1) {
+    animation-delay: 0.1s;
 }
 
-@keyframes cardSlideIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.video-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.video-card:nth-child(3) {
+    animation-delay: 0.3s;
 }
 
 .video-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 
-        0 12px 40px 0 rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.6),
-        0 0 0 1px rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.5);
-    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-blue);
+}
+
+.video-card:hover .video-thumbnail img {
+    transform: scale(1.1);
 }
 
 .video-thumbnail {
     position: relative;
     width: 100%;
-    padding-top: 133.33%;
-    background: #f8f9fa;
+    padding-top: 133.33%; /* 3:4 aspect ratio for TikTok videos */
+    background: var(--bg-light);
     overflow: hidden;
 }
 
@@ -165,11 +107,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.video-card:hover .video-thumbnail img {
-    transform: scale(1.05);
+    transition: transform 0.3s ease;
 }
 
 .video-play-overlay {
@@ -180,25 +118,22 @@
     width: 60px;
     height: 60px;
     background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(10px);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity 0.15s ease;
 }
 
 .video-card:hover .video-play-overlay {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1.1);
 }
 
 .video-play-overlay svg {
     width: 24px;
     height: 24px;
     margin-left: 4px;
-    color: #ffffff;
 }
 
 .video-info {
@@ -211,7 +146,7 @@
 .video-title {
     font-size: 1.125rem;
     font-weight: 600;
-    color: #202124;
+    color: var(--text-dark);
     margin-bottom: 1rem;
     line-height: 1.4;
     display: -webkit-box;
@@ -229,7 +164,7 @@
 
 .video-date {
     font-size: 0.875rem;
-    color: #5f6368;
+    color: var(--text-muted);
     font-weight: 500;
 }
 
@@ -237,7 +172,7 @@
     display: flex;
     gap: 1rem;
     font-size: 0.8125rem;
-    color: #5f6368;
+    color: var(--text-muted);
 }
 
 .video-views,
@@ -256,8 +191,8 @@
 .loading-spinner {
     width: 48px;
     height: 48px;
-    border: 4px solid rgba(26, 76, 139, 0.2);
-    border-top-color: var(--gs-blue);
+    border: 4px solid var(--border-color);
+    border-top-color: var(--primary-blue);
     border-radius: 50%;
     animation: spin 1s linear infinite;
     margin: 0 auto 1.5rem;
@@ -270,32 +205,21 @@
 }
 
 .social-error {
-    background: #ffffff;
-    border: 1px solid rgba(26, 76, 139, 0.1);
-    border-radius: 16px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
     padding: 2rem;
 }
 
 .social-error p {
-    color: #5f6368;
+    color: var(--text-muted);
     margin-bottom: 1rem;
 }
 
 .error-note {
     font-size: 0.875rem;
-    color: #9aa0a6;
+    color: var(--text-light);
     font-style: italic;
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 @media (max-width: 968px) {
@@ -310,7 +234,7 @@
 
 @media (max-width: 768px) {
     .social-media {
-        min-height: auto;
+        min-height: 100vh;
         padding: 80px 0;
     }
 
@@ -336,7 +260,7 @@
 
 @media (max-width: 480px) {
     .social-media {
-        padding: 60px 0;
+        padding: 50px 0;
     }
 
     .video-info {
@@ -351,3 +275,4 @@
         font-size: 0.75rem;
     }
 }
+

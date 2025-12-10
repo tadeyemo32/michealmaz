@@ -142,22 +142,46 @@ const CompanyLogos = ({ companies: propCompanies, isAdmin = false, onUpdate, emb
               
               return (
                 <div key={company.id} className="logo-item">
-                  <div className="logo-link">
-                    <img 
-                      src={logoPath} 
-                      alt={`${company.name} logo`}
-                      className="logo-image"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement
-                        target.style.display = 'none'
-                        const fallback = target.nextElementSibling as HTMLElement
-                        if (fallback) fallback.style.display = 'block'
-                      }}
-                    />
-                    <span className="logo-text" style={{ display: 'none' }}>
-                      {company.logo}
-                    </span>
-                  </div>
+                  {company.website ? (
+                    <a 
+                      href={company.website} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="logo-link"
+                    >
+                      <img 
+                        src={logoPath} 
+                        alt={`${company.name} logo`}
+                        className="logo-image"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement
+                          target.style.display = 'none'
+                          const fallback = target.nextElementSibling as HTMLElement
+                          if (fallback) fallback.style.display = 'block'
+                        }}
+                      />
+                      <span className="logo-text" style={{ display: 'none' }}>
+                        {company.logo}
+                      </span>
+                    </a>
+                  ) : (
+                    <div className="logo-link">
+                      <img 
+                        src={logoPath} 
+                        alt={`${company.name} logo`}
+                        className="logo-image"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement
+                          target.style.display = 'none'
+                          const fallback = target.nextElementSibling as HTMLElement
+                          if (fallback) fallback.style.display = 'block'
+                        }}
+                      />
+                      <span className="logo-text" style={{ display: 'none' }}>
+                        {company.logo}
+                      </span>
+                    </div>
+                  )}
                 </div>
               )
             })}
@@ -175,22 +199,46 @@ const CompanyLogos = ({ companies: propCompanies, isAdmin = false, onUpdate, emb
               
               return (
                 <div key={`duplicate-${company.id}`} className="logo-item">
-                  <div className="logo-link">
-                    <img 
-                      src={logoPath} 
-                      alt={`${company.name} logo`}
-                      className="logo-image"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement
-                        target.style.display = 'none'
-                        const fallback = target.nextElementSibling as HTMLElement
-                        if (fallback) fallback.style.display = 'block'
-                      }}
-                    />
-                    <span className="logo-text" style={{ display: 'none' }}>
-                      {company.logo}
-                    </span>
-                  </div>
+                  {company.website ? (
+                    <a 
+                      href={company.website} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="logo-link"
+                    >
+                      <img 
+                        src={logoPath} 
+                        alt={`${company.name} logo`}
+                        className="logo-image"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement
+                          target.style.display = 'none'
+                          const fallback = target.nextElementSibling as HTMLElement
+                          if (fallback) fallback.style.display = 'block'
+                        }}
+                      />
+                      <span className="logo-text" style={{ display: 'none' }}>
+                        {company.logo}
+                      </span>
+                    </a>
+                  ) : (
+                    <div className="logo-link">
+                      <img 
+                        src={logoPath} 
+                        alt={`${company.name} logo`}
+                        className="logo-image"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement
+                          target.style.display = 'none'
+                          const fallback = target.nextElementSibling as HTMLElement
+                          if (fallback) fallback.style.display = 'block'
+                        }}
+                      />
+                      <span className="logo-text" style={{ display: 'none' }}>
+                        {company.logo}
+                      </span>
+                    </div>
+                  )}
                 </div>
               )
             })}

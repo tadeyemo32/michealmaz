@@ -1,8 +1,8 @@
 .footer {
-    background: linear-gradient(180deg, #1A4C8B 0%, #0F2E5C 100%);
-    color: #ffffff;
+    background: var(--dark-blue);
+    color: var(--white);
     padding: 4rem 0 2rem;
-    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer-main {
@@ -18,7 +18,7 @@
     font-family: 'Space Grotesk', sans-serif;
     font-size: 1.75rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--white);
     margin-bottom: 1rem;
     letter-spacing: -0.02em;
 }
@@ -40,23 +40,13 @@
 .footer-stat {
     display: flex;
     flex-direction: column;
-    padding: 1rem 1.5rem;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s;
-}
-
-.footer-stat:hover {
-    background: rgba(255, 255, 255, 0.08);
-    transform: translateY(-2px);
 }
 
 .footer-stat .stat-number {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--white);
     margin-bottom: 0.25rem;
 }
 
@@ -77,7 +67,7 @@
     font-family: 'Space Grotesk', sans-serif;
     font-size: 0.9375rem;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.95);
+    color: var(--white);
     margin-bottom: 1.25rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -94,12 +84,12 @@
     color: rgba(255, 255, 255, 0.7);
     text-decoration: none;
     font-size: 0.9375rem;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.2s ease;
     display: inline-block;
 }
 
 .footer-column a:hover {
-    color: rgba(255, 255, 255, 0.95);
+    color: var(--white);
     transform: translateX(4px);
 }
 
@@ -113,13 +103,13 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.875rem 1.25rem;
+    padding: 0.75rem 1rem;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
+    border-radius: 8px;
     color: rgba(255, 255, 255, 0.8);
     text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.2s ease;
     font-size: 0.9375rem;
     font-weight: 500;
 }
@@ -128,13 +118,12 @@
     width: 20px;
     height: 20px;
     flex-shrink: 0;
-    filter: brightness(0) invert(1);
 }
 
 .social-link:hover {
     background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.2);
-    color: rgba(255, 255, 255, 0.95);
+    border-color: var(--primary-blue);
+    color: var(--white);
     transform: translateX(4px);
 }
 

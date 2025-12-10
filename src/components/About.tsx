@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react'
+<<<<<<< HEAD
 import InteractiveCard from './InteractiveCard'
 import ScrollReveal from './ScrollReveal'
 import { useParallax } from '../hooks/useParallax'
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 import './About.css'
 
 const About = () => {
@@ -71,6 +74,7 @@ const About = () => {
           <div className="title-underline"></div>
         </div>
         <div className="about-content">
+<<<<<<< HEAD
           <ScrollReveal delay={0} direction="left">
             <div 
               className="about-image-wrapper animate-scale"
@@ -108,55 +112,70 @@ const About = () => {
               <p>
                 Based in Nottingham, UK. Master's in Mechanical Engineering, Six Sigma Black Belt. Founder of michaelmaz.co.uk since 2022.
               </p>
+=======
+          <div className="about-image-wrapper animate-scale">
+            <div className="profile-picture animate-rotate">
+              <img 
+                src="https://via.placeholder.com/300/1e3a8a/ffffff?text=Michael+Maz" 
+                alt="Michael Maz"
+                className="profile-img"
+                onError={(e) => {
+                  // Fallback if image fails to load
+                  const target = e.target as HTMLImageElement
+                  target.style.display = 'none'
+                }}
+              />
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
             </div>
           </div>
-          </ScrollReveal>
+          <div className="about-text">
+            <p className="lead">
+              I'm a Business Analyst who's delivered over £2 million in hard cost savings and £10 million in cost avoidance. But my real passion is helping people get the jobs they want.
+            </p>
+            <p>
+              After years working at companies like Nationwide, Legal & General, and Capco, I started sharing career advice on social media. The platform grew to 25,000 followers with 150,000 weekly views. More importantly, it's helped over 1,000 people secure jobs and make career changes.
+            </p>
+            <p>
+              I've published an FCA paper, worked on regulatory compliance projects worth millions, and built systems that keep businesses compliant. Now I use that same analytical approach to help students, job seekers, and experienced professionals navigate their careers.
+            </p>
+            <p>
+              Based in Nottingham, UK. Master's in Mechanical Engineering, Six Sigma Black Belt. Founder of michaelmaz.co.uk since 2022.
+            </p>
+          </div>
           <div className="about-stats">
-            <ScrollReveal delay={100} direction="left">
-              <InteractiveCard borderIntensity="light" glowOnHover={true}>
-                <div className="stat-card">
-                  <div 
-                    className="stat-number" 
-                    data-target="1000"
-                    data-suffix="+"
-                    ref={(el) => statRefs.current[0] = el}
-                  >
-                    0+
-                  </div>
-                  <div className="stat-label">People Helped Into Jobs</div>
-                </div>
-              </InteractiveCard>
-            </ScrollReveal>
-            <ScrollReveal delay={200} direction="up">
-              <InteractiveCard borderIntensity="light" glowOnHover={true}>
-                <div className="stat-card">
-                  <div 
-                    className="stat-number" 
-                    data-target="25"
-                    data-suffix="K"
-                    ref={(el) => statRefs.current[1] = el}
-                  >
-                    0K
-                  </div>
-                  <div className="stat-label">Social Media Followers</div>
-                </div>
-              </InteractiveCard>
-            </ScrollReveal>
-            <ScrollReveal delay={300} direction="right">
-              <InteractiveCard borderIntensity="light" glowOnHover={true}>
-                <div className="stat-card">
-                  <div 
-                    className="stat-number" 
-                    data-target="150"
-                    data-suffix="K"
-                    ref={(el) => statRefs.current[2] = el}
-                  >
-                    0K
-                  </div>
-                  <div className="stat-label">Weekly Post Views</div>
-                </div>
-              </InteractiveCard>
-            </ScrollReveal>
+            <div className="stat-card">
+              <div 
+                className="stat-number" 
+                data-target="1000"
+                data-suffix="+"
+                ref={(el) => statRefs.current[0] = el}
+              >
+                0+
+              </div>
+              <div className="stat-label">People Helped Into Jobs</div>
+            </div>
+            <div className="stat-card">
+              <div 
+                className="stat-number" 
+                data-target="25"
+                data-suffix="K"
+                ref={(el) => statRefs.current[1] = el}
+              >
+                0K
+              </div>
+              <div className="stat-label">Social Media Followers</div>
+            </div>
+            <div className="stat-card">
+              <div 
+                className="stat-number" 
+                data-target="150"
+                data-suffix="K"
+                ref={(el) => statRefs.current[2] = el}
+              >
+                0K
+              </div>
+              <div className="stat-label">Weekly Post Views</div>
+            </div>
           </div>
         </div>
       </div>

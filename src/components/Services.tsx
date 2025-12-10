@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react'
+<<<<<<< HEAD
 import InteractiveCard from './InteractiveCard'
 import ScrollReveal from './ScrollReveal'
 import { useParallax } from '../hooks/useParallax'
+=======
+>>>>>>> parent of a4a3997 (nice animations and theme checkpoint)
 import './Services.css'
 
 interface Service {
@@ -120,25 +123,22 @@ const Services = () => {
         </div>
         <div className="services-grid">
           {services.map((service, index) => (
-            <ScrollReveal key={index} delay={index * 100} direction="up">
-              <InteractiveCard borderIntensity="medium" glowOnHover={true}>
-                <div 
-                  className="service-card"
-                  ref={(el) => serviceCardsRef.current[index] = el}
-                >
-                  <div className="service-icon">
-                    {getIconSVG(service.icon)}
-                  </div>
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <ul className="service-features">
-                    {service.features.map((feature, idx) => (
-                      <li key={idx}>✓ {feature}</li>
-                    ))}
-                  </ul>
-                </div>
-              </InteractiveCard>
-            </ScrollReveal>
+            <div 
+              key={index}
+              className="service-card"
+              ref={(el) => serviceCardsRef.current[index] = el}
+            >
+              <div className="service-icon">
+                {getIconSVG(service.icon)}
+              </div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <ul className="service-features">
+                {service.features.map((feature, idx) => (
+                  <li key={idx}>✓ {feature}</li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </div>
